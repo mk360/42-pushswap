@@ -6,7 +6,7 @@
 /*   By: mkassar <mkassar@student.42nice.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 11:27:52 by allevash          #+#    #+#             */
-/*   Updated: 2026/11/16 15:03:10 by mkassar          ###   ########.fr       */
+/*   Updated: 2026/11/30 16:44:38 by mkassar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 # include "libft/libft.h"
 # include <fcntl.h>
 # include <stdio.h>
+#include <limits.h>
 
 typedef struct program_settings
 {
@@ -26,5 +27,36 @@ typedef struct program_settings
 float	calc_disorder(int *a);
 int parse(t_settings *settings, int argc, char **argv);
 void parse_numbers(char **argv, int start, int end);
+void	error_and_exit(void);
+t_node	**create_linked_list(void);
+t_node	*create_node(int value);
+long	ft_atolong(char *s);
+int		is_valid_int(char *string_number);
+
+typedef struct ListNode {
+	int	value;
+	struct	ListNode *next_node;
+	struct	ListNode *previous_node;
+} 	t_node;
+
+typedef struct core
+{
+	t_node	*stack_a;
+	t_node	*stack_b;
+	int	sa;
+	int	sb;
+	int	ss;
+	int	pa;
+	int	pb;
+	int	ra;
+	int	rb;
+	int	rr;
+	int	rra;
+	int	rrb;
+	int	rrr;
+	int	smallest;
+	int	current_smallest;
+	int	total_numbers;
+}	t_core;
 
 #endif

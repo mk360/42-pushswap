@@ -6,17 +6,11 @@
 /*   By: mkassar <mkassar@student.42nice.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 14:56:58 by mkassar           #+#    #+#             */
-/*   Updated: 2026/11/16 15:11:54 by mkassar          ###   ########.fr       */
+/*   Updated: 2026/11/30 16:26:25 by mkassar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-typedef struct ListNode {
-	int	value;
-	t_node *next_node;
-	t_node *previous_node;
-} t_node;
 
 static long	ft_atolong(char *s)
 {
@@ -45,26 +39,41 @@ static long	ft_atolong(char *s)
 
 int	is_valid_int(char *string_number)
 {
-	return (ft_atolong(string_number) < (long)-2147483648
-		|| ft_atolong(string_number) > (long)2147483647);
+	return (ft_atolong(string_number) < (long)INT_MIN
+		|| ft_atolong(string_number) > (long)INT_MAX);
 }
 
-t_node **parse_numbers(char **argv, int start, int end)
+t_node	*create_node(int value)
 {
-	t_node** 	head;
-	t_node*	cur_node;
-	int		i;
+	t_node	*node;
 
-	head = ft_lstnew()
-	while (argv[i] && i < end)
-	{
-		if (is_valid_int(argv[i]))
-		{
-			cur_node = ft_lstnew(&ft_atolong(argv[i]));
-			ft_lstadd_back(head, )
-		}
-		i++;
-	}
+	node = ft_calloc(1, sizeof(t_node));
+	node->value = value;
+	return (node);
 }
 
-// parse_numbers(argv, i, argc - 1);
+t_node	**create_linked_list(void)
+{
+	t_node	**list;
+
+	list = ft_calloc(1, sizeof(t_node *));
+	list[0] = create_node(0);
+	return (list);
+}
+
+// debug: print linked list
+int main() {
+	t_node **list = create_linked_list();
+	t_node *head = list[0];
+	t_node *node = head;
+	t_node *next;
+	while (node)
+	{
+		printf("%d\n", node->value);
+		next = node->next_node;
+		free(node);
+		node = next;
+	}
+	free(list);
+	free(numbers);
+}

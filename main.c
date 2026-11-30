@@ -6,39 +6,40 @@
 /*   By: mkassar <mkassar@student.42nice.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 11:29:44 by mkassar           #+#    #+#             */
-/*   Updated: 2026/11/16 14:54:46 by mkassar          ###   ########.fr       */
+/*   Updated: 2026/11/30 16:45:29 by mkassar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	args_valid(int expected, int *i, char **argv)
+void	init(t_core *core)
 {
-	long	current_n;
-	int		current;
-
-	current = *i;
-	while (argv[current])
-	{
-		current_n = (long)ft_atoi(argv[current]);
-		if (current_n < (long)(-2147483648) || current_n > (long)(2147483647))
-			return (0);
-	}
+	core->pa = 0;
+	core->pb = 0;
+	core->rr = 0;
+	core->ra = 0;
+	core->rb = 0;
+	core->rra = 0;
+	core->rrb = 0;
+	core->rrr = 0;
+	core->sa = 0;
+	core->sb = 0;
+	core->ss = 0;
+	core->smallest = INT_MAX;
+	core->current_smallest = INT_MAX;
 }
 
 int	main(int argc, char **argv)
 {
-	int			argv_iterator;
-	int			*stack_a;
-	int			*stack_b;
 	t_settings	settings;
+	t_core		core;
+	t_list		**list;
+	int *received_numbers;
 
-	if (!parse(&settings, argc, argv))
-	{
-		ft_putstr_fd("Erreur\n", 2);
-		return (1);
-	}
-	printf("selected complexity: %s\n", settings.complexity);
-	printf("benchmark mode enabled: %s\n", settings.benchmark_enabled == 1 ? "true" : "false");
+	init(&core);
+	received_numbers = parse(&settings, argc, argv, &core);
+	while (numbers[i])
+	// printf("selected complexity: %s\n", settings.complexity);
+	//printf("benchmark mode enabled: %s\n", settings.benchmark_enabled == 1 ? "true" : "false");
 	return (0);
 }

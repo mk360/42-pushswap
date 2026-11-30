@@ -6,11 +6,17 @@
 /*   By: mkassar <mkassar@student.42nice.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 14:59:18 by mkassar           #+#    #+#             */
-/*   Updated: 2026/11/16 15:04:19 by mkassar          ###   ########.fr       */
+/*   Updated: 2026/11/30 16:46:44 by mkassar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+void	error_and_exit(void)
+{
+	ft_putstr_fd("Error\n", 2);
+	exit(1);
+}
 
 static char	*check_complexity(const char *arg)
 {
@@ -47,33 +53,37 @@ int	extract_settings(char **argv, t_settings *settings, int index)
 			return (1);
 		}
 		else
-			return (0);
+			error_and_exit();
 	}
 	else
 		return (2);
+	return(0); //temporaire pour les warnings
 }
 
-int	parse(t_settings *settings, int argc, char **argv)
+int	parse(t_settings *settings, int argc, char **argv, t_core *core)
 {
 	int	i;
 
 	i = 1;
 	if (argc == 1)
-		return (0);
+		exit(0);
 	settings->complexity = 0;
 	while (extract_settings(argv, settings, i) == 1)
 		i++;
 	if (!extract_settings(argv, settings, i))
-		return (0);
+		error_and_exit();
 	while (extract_settings(argv, settings, argc - 1) == 1)
 		argc--;
 	if (!extract_settings(argv, settings, argc - 1))
-		return (0);
+		error_and_exit();
 	if (!settings->complexity)
 		settings->complexity = "--adaptive";
 	parse_numbers(argv, i, argc);
+printf("%s\n", )
 	return (1);
 }
+
+
 
 // int main(int argc, char *argv[])
 // {
