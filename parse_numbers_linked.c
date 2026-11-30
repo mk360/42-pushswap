@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-static long	ft_atolong(char *s)
+long	ft_atolong(char *s)
 {
 	int		i;
 	long	sign;
@@ -61,19 +61,19 @@ t_node	**create_linked_list(void)
 	return (list);
 }
 
-// debug: print linked list
-int main() {
-	t_node **list = create_linked_list();
-	t_node *head = list[0];
-	t_node *node = head;
-	t_node *next;
-	while (node)
-	{
-		printf("%d\n", node->value);
-		next = node->next_node;
-		free(node);
-		node = next;
-	}
-	free(list);
-	free(numbers);
-}
+// // debug: print linked list
+// int main() {
+// 	t_node **list = create_linked_list();
+// 	t_node *head = list[0];
+// 	t_node *node = head;
+// 	t_node *next;
+// 	while (node)
+// 	{
+// 		printf("%d\n", node->value);
+// 		next = node->next_node;
+// 		free(node);
+// 		node = next;
+// 	}
+// 	free(list);
+// 	free(numbers);
+// }

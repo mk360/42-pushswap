@@ -29,8 +29,8 @@ static char	*check_complexity(const char *arg)
 		required = "--medium";
 	else if (!ft_strncmp(arg, "--complex", ft_strlen("--complex")))
 		required = "--complex";
-	else if (arg[0] == '-' && arg[1] == '-'
-		&& ft_strncmp(arg, "--adaptive", ft_strlen("--adaptive")))
+	else if (arg[0] == '-' && arg[1] == '-' && ft_strncmp(arg, "--adaptive",
+			ft_strlen("--adaptive")))
 		required = 0;
 	return (required);
 }
@@ -57,13 +57,15 @@ int	extract_settings(char **argv, t_settings *settings, int index)
 	}
 	else
 		return (2);
-	return(0); //temporaire pour les warnings
+	return (0); // temporaire pour les warnings
 }
 
-int	parse(t_settings *settings, int argc, char **argv, t_core *core)
+int	*parse(t_settings *settings, int argc, char **argv, t_core *core)
 {
-	int	i;
-
+	int		i;
+	char	*nbstr;
+	int *numbers;
+	
 	i = 1;
 	if (argc == 1)
 		exit(0);
@@ -78,15 +80,8 @@ int	parse(t_settings *settings, int argc, char **argv, t_core *core)
 		error_and_exit();
 	if (!settings->complexity)
 		settings->complexity = "--adaptive";
-	parse_numbers(argv, i, argc);
-printf("%s\n", )
-	return (1);
+	nbstr = parse_numbers(argv, i, argc);
+	numbers = atoai(nbstr, core);
+	free(nbstr);
+	return (numbers);
 }
-
-
-
-// int main(int argc, char *argv[])
-// {
-// 	parse(argc, argv);	
-// 	return 0;
-// }

@@ -34,12 +34,22 @@ int	main(int argc, char **argv)
 	t_settings	settings;
 	t_core		core;
 	t_list		**list;
-	int *received_numbers;
+	int			*received_numbers;
 
 	init(&core);
 	received_numbers = parse(&settings, argc, argv, &core);
-	while (numbers[i])
+
+	int i = 0;
+	while (i < core.total_numbers)
+	{
+		printf("%d\n", received_numbers[i]);
+		i++;
+	}
+	
+	// while (numbers[i])
 	// printf("selected complexity: %s\n", settings.complexity);
-	//printf("benchmark mode enabled: %s\n", settings.benchmark_enabled == 1 ? "true" : "false");
+	// printf("benchmark mode enabled: %s\n",
+	//	settings.benchmark_enabled == 1 ? "true" : "false");
+	free(received_numbers);
 	return (0);
 }
