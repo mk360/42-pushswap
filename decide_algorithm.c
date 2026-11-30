@@ -12,11 +12,11 @@
 
 #include "push_swap.h"
 
-void	decide_algorithm()
+void	decide_algorithm(t_core *core)
 {
 	float	disorder;
 
-	disorder = calc_disorder()
+	disorder = calc_disorder(core->stack_a);
 	if (disorder < 0.2f)
 	{
 		// low disorder: O(n²)

@@ -6,7 +6,7 @@
 /*   By: mkassar <mkassar@student.42nice.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 14:56:58 by mkassar           #+#    #+#             */
-/*   Updated: 2026/11/30 16:26:25 by mkassar          ###   ########.fr       */
+/*   Updated: 2026/12/01 10:06:10 by mkassar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,6 @@ t_node	**create_linked_list(void)
 	t_node	**list;
 
 	list = ft_calloc(1, sizeof(t_node *));
-	list[0] = create_node(0);
 	return (list);
 }
 
