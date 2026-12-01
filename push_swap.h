@@ -6,7 +6,7 @@
 /*   By: mkassar <mkassar@student.42nice.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 11:27:52 by allevash          #+#    #+#             */
-/*   Updated: 2026/12/01 10:05:46 by mkassar          ###   ########.fr       */
+/*   Updated: 2026/12/01 16:38:41 by mkassar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,8 @@
 # include <fcntl.h>
 # include <limits.h>
 # include <stdio.h>
+# include <unistd.h>
+# include <stdarg.h>
 
 typedef struct ListNode
 {
@@ -24,55 +26,6 @@ typedef struct ListNode
 	struct ListNode	*next;
 	struct ListNode	*previous_node;
 }	t_node;
-
-typedef struct core
-{
-	t_node			*stack_a;
-	t_node			*stack_b;
-	int				sa;
-	int				sb;
-	int				ss;
-	int				pa;
-	int				pb;
-	int				ra;
-	int				rb;
-	int				rr;
-	int				rra;
-	int				rrb;
-	int				rrr;
-	int				smallest;
-	int				current_smallest;
-	int				total_numbers;
-}					t_core;
-
-typedef struct program_settings
-{
-	int				benchmark_enabled;
-	char			*complexity;
-}					t_settings;
-
-int					*atoai(char *str, t_core *core);
-float				calc_disorder(int *a);
-int					*parse(t_settings *settings, int argc, char **argv,
-						t_core *core);
-char				*parse_numbers(char **argv, int start, int end);
-void				error_and_exit(void);
-t_node				**create_linked_list(void);
-t_node				*create_node(int value);
-long				ft_atolong(char *s);
-int					is_valid_int(char *string_number);
-size_t				srcslen(char **strs, int start, int end);
-void				is_num_space(char *str);
-int					is_many_args(char *str, char d);
-float				calc_disorder(int *a);
-void				error_and_exit(void);
-t_node				**create_linked_list(void);
-t_node				*create_node(int value);
-long				ft_atolong(char *s);
-int					is_valid_int(char *string_number);
-
-void				pb(t_core *core_struct);
-void				rra(t_core *core_struct);
 
 typedef struct core
 {
@@ -92,6 +45,48 @@ typedef struct core
 	int		smallest;
 	int		current_smallest;
 	int		total_numbers;
+	float	disorder;
 }	t_core;
 
+typedef struct program_settings
+{
+	int				benchmark_enabled;
+	char			*complexity;
+	char			*formula;
+}					t_settings;
+
+int					*atoai(char *str, t_core *core);
+float				calc_disorder(int *a, t_core *core);
+int					*parse(t_settings *settings, int argc, char **argv,
+						t_core *core);
+char				*parse_numbers(char **argv, int start, int end);
+void				error_and_exit(void);
+t_node				**create_linked_list(void);
+t_node				*create_node(int value);
+long				ft_atolong(char *s);
+int					is_valid_int(char *string_number);
+size_t				srcslen(char **strs, int start, int end);
+void				is_num_space(char *str);
+int					is_many_args(char *str, char d);
+void				error_and_exit(void);
+t_node				**create_linked_list(void);
+t_node				*create_node(int value);
+long				ft_atolong(char *s);
+int					is_valid_int(char *string_number);
+void				init_core(t_core *core);
+void				decide_algorithm(t_core *core, t_settings *settings);
+void				print_stack(t_node **stack, char stack_id);
+void				import_numbers(int *numbers, t_node **list, int total_len);
+t_node				*ps_lstlast(t_node *lst);
+unsigned int		ps_lstsize(t_node *lst);
+void				print_benchmark(t_core *core, t_settings *settings);
+void				selection_sort(t_core *core_struct);
+void				radix_sort(t_core *core_struct);
+void				print_disorder(float disorder);
+
+void				sa(t_core *core_struct);
+void				pb(t_core *core_struct);
+void				rra(t_core *core_struct);
+void				ra(t_core *core_struct);
+void				pa(t_core *core_struct);
 #endif

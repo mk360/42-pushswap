@@ -1,19 +1,20 @@
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
-LIBFT_DIR = 
-LIBFT = $(LIBFT_DIR)libft.a
+SRC = main.c print_benchmark.c parse_numbers.c init.c lstutils.c debug.c decide_algorithm.c ops.c selection_sort.c parse_numbers_utils.c parse_args.c parse_numbers_linked.c disorder.c swap_ops.c push_ops.c radix_sort.c
+LIBFT_DIR=./libft
+LIBFT = $(LIBFT_DIR)/libft.a
 
 $(LIBFT):
 	make -C $(LIBFT_DIR)
 
-test_arrays: $(LIBFT)
-	$(CC) main.c parse_numbers.c parse_numbers_utils.c parse_args.c parse_numbers_linked.c $(LIBFT) -o test_arrays
+t: $(LIBFT) clean
+	$(CC) ${SRC} $(LIBFT) -o test
 
-test_linked: $(LIBFT)
-	$(CC) parse_numbers_linked.c $(LIBFT) -I push_swap.h -o test_linked
+test_sep: $(LIBFT) clean
+	$(CC) ${SRC} $(LIBFT) -o test_sep
 
 clean:
-	rm -f test_arrays test_linked a.out
+	rm -f test_arrays test_linked test test_sep
 	make -C $(LIBFT_DIR) clean
 
 .PHONY: test_arrays test_linked clean

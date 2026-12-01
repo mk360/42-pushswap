@@ -6,50 +6,53 @@
 /*   By: mkassar <mkassar@student.42nice.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 11:29:44 by mkassar           #+#    #+#             */
-/*   Updated: 2026/11/30 16:45:29 by mkassar          ###   ########.fr       */
+/*   Updated: 2026/12/01 16:00:48 by mkassar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	init(t_core *core)
+void	import_numbers(int *numbers, t_node **list, int total_len)
 {
-	core->pa = 0;
-	core->pb = 0;
-	core->rr = 0;
-	core->ra = 0;
-	core->rb = 0;
-	core->rra = 0;
-	core->rrb = 0;
-	core->rrr = 0;
-	core->sa = 0;
-	core->sb = 0;
-	core->ss = 0;
-	core->smallest = INT_MAX;
-	core->current_smallest = INT_MAX;
+	int		i;
+	t_node	*current_node;
+	t_node	*prev_node;
+
+	i = 0;
+	prev_node = 0;
+	while (i < total_len)
+	{
+		current_node = create_node(numbers[i]);
+		if (!list[0])
+			list[0] = current_node;
+		if (prev_node)
+		{
+			current_node->previous_node = prev_node;
+			prev_node->next = current_node;
+		}
+		prev_node = current_node;
+		i++;
+	}
 }
 
 int	main(int argc, char **argv)
 {
 	t_settings	settings;
 	t_core		core;
-	t_list		**list;
 	int			*received_numbers;
 
-	init(&core);
+	settings.benchmark_enabled = 0;
+	settings.complexity = 0;
+	init_core(&core);
 	received_numbers = parse(&settings, argc, argv, &core);
-
-	int i = 0;
-	while (i < core.total_numbers)
-	{
-		printf("%d\n", received_numbers[i]);
-		i++;
-	}
-	
-	// while (numbers[i])
-	// printf("selected complexity: %s\n", settings.complexity);
-	// printf("benchmark mode enabled: %s\n",
-	//	settings.benchmark_enabled == 1 ? "true" : "false");
+	core.disorder = calc_disorder(received_numbers, &core);
+	import_numbers(received_numbers, core.stack_a, core.total_numbers);
 	free(received_numbers);
+	decide_algorithm(&core, &settings);
+	print_stack(core.stack_a, 'A');
+	if (settings.benchmark_enabled)
+		print_benchmark(&core, &settings);
+	free(core.stack_a);
+	free(core.stack_b);
 	return (0);
 }

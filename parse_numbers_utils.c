@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   parse_numbers_utils.c                              :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mkassar <mkassar@student.42nice.fr>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/01 10:18:02 by mkassar           #+#    #+#             */
+/*   Updated: 2026/12/01 14:44:11 by mkassar          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 void	is_num_space(char *str)
@@ -7,8 +19,11 @@ void	is_num_space(char *str)
 	i = 0;
 	while (str[i])
 	{
-		if (!((str[i] >= '0' && str[i] <= '9') || str[i] == ' '))
-			error_and_exit();
+if (!((str[i] >= '0' && str[i] <= '9') ||
+      str[i] == ' ' ||
+      (str[i] == '-' && i + 1 < ft_strlen(str) &&
+       str[i + 1] >= '0' && str[i + 1] <= '9')))
+	   error_and_exit();
 		i++;
 	}
 }
@@ -41,6 +56,7 @@ int	is_many_args(char *str, char d)
 	}
 	return (0);
 }
+
 static int	ft_strslen(char **str)
 {
 	size_t	i;

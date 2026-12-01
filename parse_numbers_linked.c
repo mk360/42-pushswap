@@ -6,7 +6,7 @@
 /*   By: mkassar <mkassar@student.42nice.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 14:56:58 by mkassar           #+#    #+#             */
-/*   Updated: 2026/12/01 10:06:10 by mkassar          ###   ########.fr       */
+/*   Updated: 2026/12/01 10:32:45 by mkassar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,20 +59,3 @@ t_node	**create_linked_list(void)
 	list = ft_calloc(1, sizeof(t_node *));
 	return (list);
 }
-
-// // debug: print linked list
-// int main() {
-// 	t_node **list = create_linked_list();
-// 	t_node *head = list[0];
-// 	t_node *node = head;
-// 	t_node *next;
-// 	while (node)
-// 	{
-// 		printf("%d\n", node->value);
-// 		next = node->next_node;
-// 		free(node);
-// 		node = next;
-// 	}
-// 	free(list);
-// 	free(numbers);
-// }

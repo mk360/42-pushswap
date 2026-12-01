@@ -6,31 +6,34 @@
 /*   By: mkassar <mkassar@student.42nice.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 13:29:22 by mkassar           #+#    #+#             */
-/*   Updated: 2026/11/16 13:29:26 by mkassar          ###   ########.fr       */
+/*   Updated: 2026/12/01 16:06:17 by mkassar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-float	calc_disorder(int *a)
+float	calc_disorder(int *a, t_core *core)
 {
 	size_t	i;
 	size_t	j;
-	int		mistakes;
-	int		total_pairs;
+	size_t	mistakes;
+	size_t	total_pairs;
+
+	if (core->total_numbers < 2)
+		return (0);
 
 	i = 0;
-	j = 0;
 	mistakes = 0;
 	total_pairs = 0;
-	while (i < (5))
+
+	while (i < core->total_numbers - 1)
 	{
 		j = i + 1;
-		while (j < (5))
+		while (j < core->total_numbers)
 		{
-			total_pairs += 1;
+			total_pairs++;
 			if (a[i] > a[j])
-				mistakes += 1;
+				mistakes++;
 			j++;
 		}
 		i++;
@@ -38,12 +41,11 @@ float	calc_disorder(int *a)
 	return ((float)mistakes / (float)total_pairs);
 }
 
-int	main(int argc, char const *argv[])
-{
-	int		a[] = {4, 67, 3, 87, 23};
-	float	disorder;
-
-	disorder = calc_disorder(a);
-	printf("Disorder : %f\n%% : %.2f%%\n", disorder, disorder * 100.0f);
-	return (0);
-}
+void	print_disorder(float disorder)
+	{
+		int decimal_disorder;
+		int sixseven;
+		decimal_disorder = (int)(disorder * 100);
+		sixseven = (int)(disorder * 10000) - decimal_disorder * 100;
+		printf("%d.%d%%", decimal_disorder, sixseven);
+	}
