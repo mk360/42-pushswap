@@ -8,13 +8,14 @@ $(LIBFT):
 	make -C $(LIBFT_DIR)
 
 t: $(LIBFT) clean
-	$(CC) ${SRC} $(LIBFT) -o test
-
-test_sep: $(LIBFT) clean
-	$(CC) ${SRC} $(LIBFT) -o test_sep
+	$(CC) ${SRC} $(LIBFT) -o push_swap
 
 clean:
 	rm -f test_arrays test_linked test test_sep
 	make -C $(LIBFT_DIR) clean
+
+re
+fclean
+all
 
 .PHONY: test_arrays test_linked clean

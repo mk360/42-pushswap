@@ -6,7 +6,7 @@
 /*   By: mkassar <mkassar@student.42nice.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 10:23:57 by mkassar           #+#    #+#             */
-/*   Updated: 2026/12/02 16:22:25 by mkassar          ###   ########.fr       */
+/*   Updated: 2026/12/02 16:35:29 by mkassar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,7 @@ void	decide_algorithm(t_core *core, t_settings *settings)
 	else
 	{
 		settings->formula = "O(n log n)";
-		radix_sort(core);
+		//radix_sort(core);
+		printf("COMPLEX");
 	}
 }

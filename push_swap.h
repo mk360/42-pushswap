@@ -6,7 +6,7 @@
 /*   By: mkassar <mkassar@student.42nice.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 11:27:52 by allevash          #+#    #+#             */
-/*   Updated: 2026/12/02 16:24:40 by mkassar          ###   ########.fr       */
+/*   Updated: 2026/12/02 16:33:38 by mkassar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,7 @@ void				decide_algorithm(t_core *core, t_settings *settings);
 void				print_stack(t_node **stack, char stack_id);
 void				import_numbers(int *numbers, t_node **list, int total_len);
 void				print_benchmark(t_core *core, t_settings *settings);
-void				insertion_sort(t_core *core);
+void				selection_sort(t_core *core_struct);
 void				medium_sort(t_core *core);
 void				radix_sort(t_core *core_struct);
 void				print_disorder(float disorder);

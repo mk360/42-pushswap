@@ -6,7 +6,7 @@
 /*   By: mkassar <mkassar@student.42nice.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 15:27:44 by mkassar           #+#    #+#             */
-/*   Updated: 2026/12/01 16:13:34 by mkassar          ###   ########.fr       */
+/*   Updated: 2026/12/02 16:34:50 by mkassar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ void	radix_sort(t_core *core)
 {
 	int		bitmask;
 	t_node	*current_a_node;
-
+	printf("hola hola on est dans le radix\n");
 	bitmask = 0;
 	while (bitmask < INT_MAX)
 	{
