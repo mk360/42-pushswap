@@ -6,7 +6,7 @@
 /*   By: mkassar <mkassar@student.42nice.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 11:29:44 by mkassar           #+#    #+#             */
-/*   Updated: 2026/12/01 16:00:48 by mkassar          ###   ########.fr       */
+/*   Updated: 2026/12/02 15:21:58 by mkassar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ void	import_numbers(int *numbers, t_node **list, int total_len)
 	t_node	*prev_node;
 
 	i = 0;
-	prev_node = 0;
+	prev_node = ps_lstlast(list[0]);
 	while (i < total_len)
 	{
 		current_node = create_node(numbers[i]);
@@ -47,12 +47,26 @@ int	main(int argc, char **argv)
 	received_numbers = parse(&settings, argc, argv, &core);
 	core.disorder = calc_disorder(received_numbers, &core);
 	import_numbers(received_numbers, core.stack_a, core.total_numbers);
-	free(received_numbers);
-	decide_algorithm(&core, &settings);
-	print_stack(core.stack_a, 'A');
+	if (core.disorder)
+		decide_algorithm(&core, &settings);
 	if (settings.benchmark_enabled)
 		print_benchmark(&core, &settings);
+	free(received_numbers);
 	free(core.stack_a);
 	free(core.stack_b);
 	return (0);
 }
+
+
+
+// int main(int argc, char **argv) {
+// 		t_settings	settings;
+// 		t_core		core;
+// 		int			*received_numbers;
+
+// 		init_core(&core);
+// 		received_numbers = parse(&settings, argc, argv, &core);
+// 		import_numbers(received_numbers, core.stack_a, core.total_numbers);
+// 		decide_algorithm(tcore, t_settings *settings)
+
+// }

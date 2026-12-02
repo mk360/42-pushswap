@@ -6,13 +6,13 @@
 /*   By: mkassar <mkassar@student.42nice.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 16:39:13 by mkassar           #+#    #+#             */
-/*   Updated: 2026/12/01 16:41:22 by mkassar          ###   ########.fr       */
+/*   Updated: 2026/12/02 13:56:23 by mkassar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	print_char(va_list list)
+int	print_char(va_list list, int fd)
 {
 	char	c;
 
@@ -21,7 +21,7 @@ int	print_char(va_list list)
 	return (1);
 }
 
-int	print_int(va_list list)
+int	print_int(va_list list, int fd)
 {
 	char	*string_int;
 	int		d;

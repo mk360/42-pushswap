@@ -6,7 +6,7 @@
 /*   By: mkassar <mkassar@student.42nice.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 13:29:22 by mkassar           #+#    #+#             */
-/*   Updated: 2026/12/01 16:06:17 by mkassar          ###   ########.fr       */
+/*   Updated: 2026/12/02 13:37:29 by mkassar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,9 +43,10 @@ float	calc_disorder(int *a, t_core *core)
 
 void	print_disorder(float disorder)
 	{
+		int integer_disorder;
 		int decimal_disorder;
-		int sixseven;
-		decimal_disorder = (int)(disorder * 100);
-		sixseven = (int)(disorder * 10000) - decimal_disorder * 100;
-		printf("%d.%d%%", decimal_disorder, sixseven);
+
+		integer_disorder = (int)(disorder * 100);
+		decimal_disorder = (int)(disorder * 10000) - integer_disorder * 100;
+		ps_printf(STDERR_FILENO, "%d.%d%%", integer_disorder, decimal_disorder);
 	}

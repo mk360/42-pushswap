@@ -6,7 +6,7 @@
 /*   By: mkassar <mkassar@student.42nice.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 11:27:52 by allevash          #+#    #+#             */
-/*   Updated: 2026/12/01 16:38:41 by mkassar          ###   ########.fr       */
+/*   Updated: 2026/12/02 16:24:40 by mkassar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@
 typedef struct ListNode
 {
 	int				value;
+	int				index;
 	struct ListNode	*next;
 	struct ListNode	*previous_node;
 }	t_node;
@@ -77,16 +78,31 @@ void				init_core(t_core *core);
 void				decide_algorithm(t_core *core, t_settings *settings);
 void				print_stack(t_node **stack, char stack_id);
 void				import_numbers(int *numbers, t_node **list, int total_len);
-t_node				*ps_lstlast(t_node *lst);
-unsigned int		ps_lstsize(t_node *lst);
 void				print_benchmark(t_core *core, t_settings *settings);
-void				selection_sort(t_core *core_struct);
+void				insertion_sort(t_core *core);
+void				medium_sort(t_core *core);
 void				radix_sort(t_core *core_struct);
 void				print_disorder(float disorder);
+void				float_to_stack_a(t_node *node, t_core *core, int node_index, int total_size);
+void				float_to_stack_b(t_node *node, t_core *core, int index, int size);
+int					get_index(int searched, t_node **list);
+int					sqrt_ceil(int n);
 
 void				sa(t_core *core_struct);
 void				pb(t_core *core_struct);
 void				rra(t_core *core_struct);
 void				ra(t_core *core_struct);
 void				pa(t_core *core_struct);
+void				rb(t_core *core_struct);
+void				rrb(t_core *core_struct);
+
+int					ps_strcmp(const char *s1, const char *s2);
+t_node				*ps_lstlast(t_node *lst);
+unsigned int		ps_lstsize(t_node *lst);
+size_t				ps_strlen(const char *c);
+int					ps_printf(int fd, const char *s, ...);
+int					print_int(va_list list, int fd);
+int					print_string(va_list list, int fd);
+int					print_char(va_list list, int fd);
 #endif
+
