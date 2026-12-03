@@ -6,7 +6,7 @@
 /*   By: mkassar <mkassar@student.42nice.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 16:47:14 by mkassar           #+#    #+#             */
-/*   Updated: 2026/12/02 13:35:28 by mkassar          ###   ########.fr       */
+/*   Updated: 2026/12/03 10:30:11 by mkassar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ static int	decide_print_format(va_list list, char format, int fd)
 		return (print_int(list, fd));
 	else if (format == '%')
 	{
-		ft_putchar_fd('%', fd);
+		ps_putchar_fd('%', fd);
 		return (1);
 	}
 	return (0);
@@ -39,14 +39,14 @@ int	ps_printf(int fd, const char *s, ...)
 	va_start(arg_list, s);
 	while (s[i])
 	{
-		if (s[i] == '%' && ft_strchr("cspdiuxX%", s[i + 1]))
+		if (s[i] == '%' && ps_strchr("cspdiuxX%", s[i + 1]))
 		{
 			total_printed += decide_print_format(arg_list, s[i + 1], fd);
 			i++;
 		}
 		else
 		{
-			ft_putchar_fd(s[i], fd);
+			ps_putchar_fd(s[i], fd);
 			total_printed++;
 		}
 		i++;

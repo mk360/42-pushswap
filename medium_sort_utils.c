@@ -6,7 +6,7 @@
 /*   By: mkassar <mkassar@student.42nice.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 15:15:10 by mkassar           #+#    #+#             */
-/*   Updated: 2026/12/02 15:15:12 by mkassar          ###   ########.fr       */
+/*   Updated: 2026/12/03 10:14:52 by mkassar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,4 +36,16 @@ int	sqrt_ceil(int n)
 	while (i * i < n)
 		i++;
 	return (i);
+}
+
+void	prepare_indices(t_core *core)
+{
+	t_node	*current;
+
+	current = core->stack_a[0];
+	while (current)
+	{
+		current->index = get_index(current->value, core->stack_a);
+		current = current->next;
+	}
 }

@@ -6,19 +6,18 @@
 /*   By: mkassar <mkassar@student.42nice.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 11:27:52 by allevash          #+#    #+#             */
-/*   Updated: 2026/12/02 16:33:38 by mkassar          ###   ########.fr       */
+/*   Updated: 2026/12/03 11:00:43 by mkassar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-# include "libft/libft.h"
-# include <fcntl.h>
 # include <limits.h>
-# include <stdio.h>
+# include <stdlib.h>
 # include <unistd.h>
 # include <stdarg.h>
+# include <stdio.h>
 
 typedef struct ListNode
 {
@@ -64,7 +63,6 @@ char				*parse_numbers(char **argv, int start, int end);
 void				error_and_exit(void);
 t_node				**create_linked_list(void);
 t_node				*create_node(int value);
-long				ft_atolong(char *s);
 int					is_valid_int(char *string_number);
 size_t				srcslen(char **strs, int start, int end);
 void				is_num_space(char *str);
@@ -72,7 +70,6 @@ int					is_many_args(char *str, char d);
 void				error_and_exit(void);
 t_node				**create_linked_list(void);
 t_node				*create_node(int value);
-long				ft_atolong(char *s);
 int					is_valid_int(char *string_number);
 void				init_core(t_core *core);
 void				decide_algorithm(t_core *core, t_settings *settings);
@@ -83,10 +80,13 @@ void				selection_sort(t_core *core_struct);
 void				medium_sort(t_core *core);
 void				radix_sort(t_core *core_struct);
 void				print_disorder(float disorder);
-void				float_to_stack_a(t_node *node, t_core *core, int node_index, int total_size);
-void				float_to_stack_b(t_node *node, t_core *core, int index, int size);
+void				float_to_a(t_node *node, t_core *core, int index, int size);
+void				float_to_b(t_node *node, t_core *core, int index, int size);
 int					get_index(int searched, t_node **list);
 int					sqrt_ceil(int n);
+void				prepare_indices(t_core *core);
+void 				clear_memory(char **strs, char *str);
+void 				clear_memory_array(char **strs, int *numbers);
 
 void				sa(t_core *core_struct);
 void				pb(t_core *core_struct);
@@ -101,6 +101,16 @@ t_node				*ps_lstlast(t_node *lst);
 unsigned int		ps_lstsize(t_node *lst);
 size_t				ps_strlen(const char *c);
 int					ps_printf(int fd, const char *s, ...);
+char				*ps_strchr(char const *str, int ch);
+void				ps_putchar_fd(char c, int fd);
+void				ps_putstr_fd(const char *s, int fd);
+void				*ps_calloc(size_t n_members, size_t size);
+char				*ps_itoa(int n);
+int					ps_atoi(const char *s);
+char				**ps_split(char const *s, char c);
+char				*ps_substr(const char *main, unsigned int start,
+						size_t len);
+
 int					print_int(va_list list, int fd);
 int					print_string(va_list list, int fd);
 int					print_char(va_list list, int fd);

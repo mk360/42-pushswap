@@ -6,7 +6,7 @@
 /*   By: mkassar <mkassar@student.42nice.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 10:53:58 by mkassar           #+#    #+#             */
-/*   Updated: 2026/12/01 10:53:59 by mkassar          ###   ########.fr       */
+/*   Updated: 2026/12/03 11:06:11 by mkassar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ static char	*joinstr(char *s1, char *s2)
 	size_t	j;
 	char	*str;
 
-	len = ft_strlen(s1) + ft_strlen(s2);
+	len = ps_strlen(s1) + ps_strlen(s2);
 	i = 0;
 	j = 0;
 	str = malloc(len + 1);
@@ -72,8 +72,10 @@ static void	checkncopy(char **numbers, char *str)
 {
 	char	*tmp;
 
-	if (is_not_unique(*numbers, str, ft_strlen(*numbers) + 1))
-		error_and_exit(); // FONCTIONNE MAIS PROVOQUE DES LEAKS DE MEMOIRE (AU NIVEAU DU SPLIT JE CROIS :D)
+	if (is_not_unique(*numbers, str, ps_strlen(*numbers) + 1))
+		printf("nah");
+		// clear_memory(numbers, str);//A VERIFIER
+	
 	tmp = joinstr(*numbers, str);
 	if (!tmp)
 		error_and_exit();
@@ -90,7 +92,7 @@ static void	split_args(char *str, char **numbers)
 	char	**splittedarg;
 
 	i = 0;
-	splittedarg = ft_split(str, ' ');
+	splittedarg = ps_split(str, ' ');
 	while (splittedarg[i])
 	{
 		checkncopy(numbers, splittedarg[i]);
@@ -108,7 +110,7 @@ char	*parse_numbers(char **argv, int start, int end)
 
 	i = start;
 	len = srcslen(argv, start, end) + (end - start);
-	numbers = ft_calloc(len + 1, 1);
+	numbers = ps_calloc(len + 1, 1);
 	while (i < end)
 	{
 		is_num_space(argv[i]); // a voir pour free et print erreur ???

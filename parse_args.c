@@ -6,7 +6,7 @@
 /*   By: mkassar <mkassar@student.42nice.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 14:59:18 by mkassar           #+#    #+#             */
-/*   Updated: 2026/12/01 16:05:55 by mkassar          ###   ########.fr       */
+/*   Updated: 2026/12/03 10:45:33 by mkassar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 void	error_and_exit(void)
 {
-	ft_putstr_fd("Error\n", 2);
+	ps_putstr_fd("Error\n", 2);
 	exit(1);
 }
 
@@ -23,14 +23,13 @@ static char	*check_complexity(const char *arg)
 	char	*required;
 
 	required = "--adaptive";
-	if (!ft_strncmp(arg, "--simple", ft_strlen("--simple")))
+	if (!ps_strcmp(arg, "--simple"))
 		required = "--simple";
-	else if (!ft_strncmp(arg, "--medium", ft_strlen("--medium")))
+	else if (!ps_strcmp(arg, "--medium"))
 		required = "--medium";
-	else if (!ft_strncmp(arg, "--complex", ft_strlen("--complex")))
+	else if (!ps_strcmp(arg, "--complex"))
 		required = "--complex";
-	else if (arg[0] == '-' && arg[1] == '-' && ft_strncmp(arg, "--adaptive",
-			ft_strlen("--adaptive")))
+	else if (arg[0] == '-' && arg[1] == '-' && ps_strcmp(arg, "--adaptive"))
 		required = 0;
 	return (required);
 }
@@ -42,7 +41,7 @@ int	extract_settings(char **argv, t_settings *settings, int index)
 {
 	if (argv[index][0] == '-' && argv[index][1] == '-')
 	{
-		if (!ft_strncmp(argv[index], "--bench", ft_strlen("--bench")))
+		if (!ps_strcmp(argv[index], "--bench"))
 		{
 			settings->benchmark_enabled = 1;
 			return (1);

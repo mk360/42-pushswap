@@ -6,13 +6,13 @@
 /*   By: mkassar <mkassar@student.42nice.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:45:00 by mkassar           #+#    #+#             */
-/*   Updated: 2026/12/02 16:23:59 by mkassar          ###   ########.fr       */
+/*   Updated: 2026/12/03 10:15:13 by mkassar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	float_to_stack_a(t_node *node, t_core *core, int node_index, int total_size)
+void	float_to_a(t_node *node, t_core *core, int node_index, int total_size)
 {
 	while (node != core->stack_a[0])
 	{
@@ -41,7 +41,7 @@ void	float_to_stack_a(t_node *node, t_core *core, int node_index, int total_size
 // 	}
 // }
 
-void	float_to_stack_b(t_node *node, t_core *core, int node_index, int total_size)
+void	float_to_b(t_node *node, t_core *core, int node_index, int total_size)
 {
 	while (node != core->stack_b[0])
 	{

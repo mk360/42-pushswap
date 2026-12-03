@@ -6,23 +6,11 @@
 /*   By: mkassar <mkassar@student.42nice.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 13:27:32 by mkassar           #+#    #+#             */
-/*   Updated: 2026/12/02 16:24:33 by mkassar          ###   ########.fr       */
+/*   Updated: 2026/12/03 10:15:09 by mkassar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-static void	prepare_indices(t_core *core)
-{
-	t_node	*current;
-
-	current = core->stack_a[0];
-	while (current)
-	{
-		current->index = get_index(current->value, core->stack_a);
-		current = current->next;
-	}
-}
 
 static t_node	*find_node_in_plage(t_node **list, int plage)
 {
@@ -61,7 +49,7 @@ static void	insertion_sort_b(t_core *core)
 			current = current->next;
 			icurrent++;
 		}
-		float_to_stack_b(current, core, icurrent, size_b);
+		float_to_b(current, core, icurrent, size_b);
 		pa(core);
 		size_b--;
 		i++;

@@ -6,7 +6,7 @@
 /*   By: mkassar <mkassar@student.42nice.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 11:29:44 by mkassar           #+#    #+#             */
-/*   Updated: 2026/12/02 16:35:51 by mkassar          ###   ########.fr       */
+/*   Updated: 2026/12/03 10:59:56 by mkassar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,15 +45,16 @@ int	main(int argc, char **argv)
 	settings.complexity = 0;
 	init_core(&core);
 	received_numbers = parse(&settings, argc, argv, &core);
-	core.disorder = calc_disorder(received_numbers, &core);
-	import_numbers(received_numbers, core.stack_a, core.total_numbers);
-	if (core.disorder)
-		decide_algorithm(&core, &settings);
-	if (settings.benchmark_enabled)
-		print_benchmark(&core, &settings);
-	free(received_numbers);
-	free(core.stack_a);
-	free(core.stack_b);
+	printf("%d", received_numbers[0]);
+	// core.disorder = calc_disorder(received_numbers, &core);
+	// import_numbers(received_numbers, core.stack_a, core.total_numbers);
+	// if (core.disorder)
+	// 	decide_algorithm(&core, &settings);
+	// if (settings.benchmark_enabled)
+	// 	print_benchmark(&core, &settings);
+	// free(received_numbers);
+	// free(core.stack_a);
+	// free(core.stack_b);
 	return (0);
 }
 

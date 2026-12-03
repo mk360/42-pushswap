@@ -6,13 +6,13 @@
 /*   By: mkassar <mkassar@student.42nice.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 14:56:58 by mkassar           #+#    #+#             */
-/*   Updated: 2026/12/02 12:50:33 by mkassar          ###   ########.fr       */
+/*   Updated: 2026/12/03 11:05:37 by mkassar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-long	ft_atolong(char *s)
+static long	ft_atolong(char *s)
 {
 	int		i;
 	long	sign;
@@ -39,15 +39,15 @@ long	ft_atolong(char *s)
 
 int	is_valid_int(char *string_number)
 {
-	return (ft_atolong(string_number) < (long)INT_MIN
-		|| ft_atolong(string_number) > (long)INT_MAX);
+	return (ft_atolong(string_number) > (long)INT_MIN
+		&& ft_atolong(string_number) < (long)INT_MAX);
 }
 
 t_node	*create_node(int value)
 {
 	t_node	*node;
 
-	node = ft_calloc(1, sizeof(t_node));
+	node = ps_calloc(1, sizeof(t_node));
 	node->value = value;
 	node->index = -1;
 	return (node);
@@ -57,6 +57,6 @@ t_node	**create_linked_list(void)
 {
 	t_node	**list;
 
-	list = ft_calloc(1, sizeof(t_node *));
+	list = ps_calloc(1, sizeof(t_node *));
 	return (list);
 }

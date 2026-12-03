@@ -6,45 +6,49 @@
 /*   By: mkassar <mkassar@student.42nice.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 15:27:44 by mkassar           #+#    #+#             */
-/*   Updated: 2026/12/02 16:34:50 by mkassar          ###   ########.fr       */
+/*   Updated: 2026/12/03 10:25:22 by mkassar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	max(t_node **list)
+static int	max_index_bitsize(t_core *core)
 {
-	int		most_recent_value;
-	t_node	*current_node;
+	int		max_bitsize;
+	int		max_index;
 
-	current_node = list[0];
-	most_recent_value = INT_MIN;
-	while (current_node)
+	max_bitsize = 0;
+	prepare_indices(core);
+	max_index = core->total_numbers - 1;
+	while (max_index)
 	{
-		if (most_recent_value > current_node->value)
-			return (0);
-		most_recent_value = current_node->value;
-		current_node = current_node->next;
+		max_bitsize++;
+		max_index >>= 1;
 	}
-	return (1);
+	return (max_bitsize);
 }
 
 void	radix_sort(t_core *core)
 {
 	int		bitmask;
 	t_node	*current_a_node;
-	printf("hola hola on est dans le radix\n");
+
 	bitmask = 0;
-	while (bitmask < INT_MAX)
+	prepare_indices(core);
+	while (bitmask < max_index_bitsize(core))
 	{
 		current_a_node = core->stack_a[0];
 		while (current_a_node)
 		{
-			if (!(current_a_node->value & (1 << bitmask)))
+			if (current_a_node->index & (1 << bitmask))
+			{
 				pb(core);
+				current_a_node = core->stack_a[0];
+			}
+			else
+				current_a_node = current_a_node->next;
 		}
-		while (ps_lstsize(core->stack_b[0]))
-			pa(core);
 		bitmask++;
 	}
+	print_stack(core->stack_a, 'A');
 }
