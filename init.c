@@ -6,7 +6,7 @@
 /*   By: mkassar <mkassar@student.42nice.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 10:49:05 by mkassar           #+#    #+#             */
-/*   Updated: 2026/12/01 10:49:13 by mkassar          ###   ########.fr       */
+/*   Updated: 2026/12/03 11:59:49 by mkassar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,6 @@ void	init_core(t_core *core)
 	core->rrr = 0;
 	core->sa = 0;
 	core->sb = 0;
-	core->total_numbers = 0;
 	core->ss = 0;
 	core->disorder = 0;
 	core->smallest = INT_MAX;

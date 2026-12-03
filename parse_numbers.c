@@ -6,7 +6,7 @@
 /*   By: mkassar <mkassar@student.42nice.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 10:53:58 by mkassar           #+#    #+#             */
-/*   Updated: 2026/12/03 11:06:11 by mkassar          ###   ########.fr       */
+/*   Updated: 2026/12/03 11:50:13 by mkassar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,13 +68,12 @@ static char	*is_not_unique(const char *main_str, const char *substr, size_t len)
 	return (NULL);
 }
 
-static void	checkncopy(char **numbers, char *str)
+static int	checkncopy(char **numbers, char *str)
 {
 	char	*tmp;
 
 	if (is_not_unique(*numbers, str, ps_strlen(*numbers) + 1))
-		printf("nah");
-		// clear_memory(numbers, str);//A VERIFIER
+		return (0);
 	
 	tmp = joinstr(*numbers, str);
 	if (!tmp)
@@ -84,6 +83,7 @@ static void	checkncopy(char **numbers, char *str)
 	if (!tmp)
 		error_and_exit();
 	*numbers = tmp;
+	return (1);
 }
 
 static void	split_args(char *str, char **numbers)
@@ -95,7 +95,12 @@ static void	split_args(char *str, char **numbers)
 	splittedarg = ps_split(str, ' ');
 	while (splittedarg[i])
 	{
-		checkncopy(numbers, splittedarg[i]);
+		if(!checkncopy(numbers, splittedarg[i]))
+		{
+			clear_memory(splittedarg, i);
+			free(*numbers);
+			error_and_exit();
+		}
 		free(splittedarg[i]);
 		i++;
 	}
@@ -113,11 +118,19 @@ char	*parse_numbers(char **argv, int start, int end)
 	numbers = ps_calloc(len + 1, 1);
 	while (i < end)
 	{
-		is_num_space(argv[i]); // a voir pour free et print erreur ???
+		if(!is_num_space(argv[i]))
+		{
+			free(numbers);
+			error_and_exit();
+		}
 		if (is_many_args(argv[i], ' '))
 			split_args(argv[i], &numbers);
 		else
-			checkncopy(&numbers, argv[i]);
+			if(!checkncopy(&numbers, argv[i]))
+			{
+				free(numbers);
+				error_and_exit();
+			}
 		i++;
 	}
 	return (numbers);

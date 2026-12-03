@@ -6,7 +6,7 @@
 /*   By: mkassar <mkassar@student.42nice.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 13:29:22 by mkassar           #+#    #+#             */
-/*   Updated: 2026/12/02 13:37:29 by mkassar          ###   ########.fr       */
+/*   Updated: 2026/12/03 11:59:00 by mkassar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ float	calc_disorder(int *a, t_core *core)
 	size_t	j;
 	size_t	mistakes;
 	size_t	total_pairs;
-
+	printf("total numbers %d\n", core->total_numbers);
 	if (core->total_numbers < 2)
 		return (0);
 

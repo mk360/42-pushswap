@@ -6,13 +6,13 @@
 /*   By: mkassar <mkassar@student.42nice.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 10:18:02 by mkassar           #+#    #+#             */
-/*   Updated: 2026/12/03 11:02:06 by mkassar          ###   ########.fr       */
+/*   Updated: 2026/12/03 11:49:06 by mkassar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	is_num_space(char *str)
+int	is_num_space(char *str)
 {
 	size_t	i;
 
@@ -23,9 +23,10 @@ if (!((str[i] >= '0' && str[i] <= '9') ||
       str[i] == ' ' ||
       (str[i] == '-' && i + 1 < ps_strlen(str) &&
        str[i + 1] >= '0' && str[i + 1] <= '9')))
-	   error_and_exit();
+	   return(0);
 		i++;
 	}
+	return(1);
 }
 
 size_t	srcslen(char **strs, int start, int end)
@@ -81,7 +82,7 @@ int	*atoai(char *str, t_core *core)
 	while (i < len)
 	{
 		if (!is_valid_int(splittednb[i]))
-			clear_memory_array(splittednb, numbers);
+			clear_memory_array(splittednb, numbers, str);
 		numbers[i] = ps_atoi(splittednb[i]);
 		i++;
 	}

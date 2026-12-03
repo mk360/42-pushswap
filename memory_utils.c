@@ -1,30 +1,42 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   memory_utils.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mkassar <mkassar@student.42nice.fr>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/03 11:47:08 by mkassar           #+#    #+#             */
+/*   Updated: 2026/12/03 11:49:16 by mkassar          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
-void clear_memory(char **strs, char *str)
+void	clear_memory(char **strs, int i)
 {
-	int i;
-	i = 0;
+	int	j;
 
-	while (strs[i])
+	j = i;
+	while (strs[j])
 	{
-		free(strs[i]);
-		i++;
+		free(strs[j]);
+		j++;
 	}
 	free(strs);
-	free(str);
-	error_and_exit();
 }
 
-void clear_memory_array(char **strs, int *numbers)
+void	clear_memory_array(char **strs, int *numbers, char *str)
 {
-	int i;
-	i = 0;
+	int	i;
 
+	i = 0;
 	while (strs[i])
 	{
 		free(strs[i]);
 		i++;
 	}
+	if (str)
+		free(str);
 	free(strs);
 	free(numbers);
 	error_and_exit();

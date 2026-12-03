@@ -6,7 +6,7 @@
 /*   By: mkassar <mkassar@student.42nice.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 11:27:52 by allevash          #+#    #+#             */
-/*   Updated: 2026/12/03 11:00:43 by mkassar          ###   ########.fr       */
+/*   Updated: 2026/12/03 11:49:24 by mkassar          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,7 @@ t_node				**create_linked_list(void);
 t_node				*create_node(int value);
 int					is_valid_int(char *string_number);
 size_t				srcslen(char **strs, int start, int end);
-void				is_num_space(char *str);
+int					is_num_space(char *str);
 int					is_many_args(char *str, char d);
 void				error_and_exit(void);
 t_node				**create_linked_list(void);
@@ -85,8 +85,8 @@ void				float_to_b(t_node *node, t_core *core, int index, int size);
 int					get_index(int searched, t_node **list);
 int					sqrt_ceil(int n);
 void				prepare_indices(t_core *core);
-void 				clear_memory(char **strs, char *str);
-void 				clear_memory_array(char **strs, int *numbers);
+void 				clear_memory(char **strs, int i);
+void 				clear_memory_array(char **strs, int *numbers, char *str);
 
 void				sa(t_core *core_struct);
 void				pb(t_core *core_struct);
